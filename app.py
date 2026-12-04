@@ -259,12 +259,13 @@ def api_complete_task(task_id):
     }), 200 if success else 409
 
 if __name__ == "__main__":
+    import os
 
     print("CALLIQ AI сервері іске қосылуда...")
     print(app.url_map)
 
     app.run(
-        host="127.0.0.1",
-        port=5002,
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5002)),
         debug=False
     )
